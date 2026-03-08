@@ -3,6 +3,7 @@ package org.example.jpa_enset;
 import org.example.jpa_enset.entities.Role;
 import org.example.jpa_enset.entities.User;
 import org.example.jpa_enset.service.UserService;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -20,12 +21,12 @@ public class JpaEnsetApplication {
         return args ->{
             User user1=new User();
             user1.setUsername("user1");
-            user1.setPassowrd("12345");
+            user1.setPassowrd(BCrypt.hashpw("12345", BCrypt.gensalt()));
             userService.addNewUser(user1);
 
             User user2=new User();
             user2.setUsername("admin");
-            user2.setPassowrd("12345");
+            user2.setPassowrd(BCrypt.hashpw("12345", BCrypt.gensalt()));
             userService.addNewUser(user2);
 
             Role role1=new Role();

@@ -6,6 +6,7 @@ import org.example.jpa_enset.entities.Role;
 import org.example.jpa_enset.entities.User;
 import org.example.jpa_enset.repositories.RoleRepository;
 import org.example.jpa_enset.repositories.UserRepository;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -54,7 +55,7 @@ public class UserServiceImpl implements UserService {
         User user=userRepository.findByUsername(userName);
         if (user==null)
             throw new RuntimeException("Bad credentials");
-        if (user.getPassowrd().equals(password)) {
+        if (BCrypt.checkpw(password, user.getPassowrd())) {
             return user;
     }
         throw new RuntimeException("Bad credentials");

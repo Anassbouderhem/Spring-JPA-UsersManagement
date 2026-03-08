@@ -9,4 +9,5 @@ public interface UserService {
     User findByUserName(String userName);
     Role findByRoleName(String roleName);
     void addRoleToUser(String username, String roleName);
+    User authentificate(String useName, String password);
 }

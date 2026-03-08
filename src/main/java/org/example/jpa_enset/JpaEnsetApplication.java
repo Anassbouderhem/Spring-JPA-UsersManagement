@@ -48,6 +48,19 @@ public class JpaEnsetApplication {
             userService.addRoleToUser("admin","STUDENT");
             userService.addRoleToUser("admin","ADMIN");
 
+            try{
+                User u1=userService.authentificate("user1","12345");
+                System.out.println(u1.getUserId());
+                System.out.println(u1.getUsername());
+                System.out.println("Roles => ");
+                u1.getRoles().forEach(r->{
+                    System.out.println("Role : "+r);
+                });
+
+            }catch (Exception exception){
+                exception.printStackTrace();
+            }
+
         };
     }
 

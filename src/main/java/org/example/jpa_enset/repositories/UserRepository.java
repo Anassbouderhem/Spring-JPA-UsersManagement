@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRepository extends JpaRepository<User,String> {
-    User findUserByUsername(String userName);
+    User findByUsername(String userName);
 }

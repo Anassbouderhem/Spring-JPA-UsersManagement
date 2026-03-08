@@ -30,12 +30,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User findByUserName(String userName) {
-        return userRepository.findUserByUsername(userName);
+        return userRepository.findByUsername(userName);
     }
 
     @Override
     public Role findByRoleName(String roleName) {
-        return roleRepository.findRoleByRoleName(roleName) ;
+        return roleRepository.findByRoleName(roleName) ;
     }
 
     @Override
@@ -47,5 +47,16 @@ public class UserServiceImpl implements UserService {
              role.getUsers().add(user);
         }
 
+    }
+
+    @Override
+    public User authentificate(String userName, String password){
+        User user=userRepository.findByUsername(userName);
+        if (user==null)
+            throw new RuntimeException("Bad credentials");
+        if (user.getPassowrd().equals(password)) {
+            return user;
+    }
+        throw new RuntimeException("Bad credentials");
     }
 }
